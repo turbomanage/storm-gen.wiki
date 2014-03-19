@@ -1,0 +1,24 @@
+Instructions for working on the source code itself
+
+This is all about to change as I'm migrating development to Android Studio (but the jars will continue to work in Eclipse / ADT also).
+
+= Introduction =
+
+In Eclipse, an annotation processor must be encapsulated as a jar or an Eclipse plugin. Only the latter permits step-by-step debugging of the annotation processor itself, so stORM has been wrapped as an Eclipse plugin to facilitate development. You can still use stORM without Eclipse (see the GettingStarted) page, but if you want to debug the source itself in Eclipse, follow the steps below.
+
+= Working on the source code =
+
+If you want to work on stORM or run the unit tests from source, you'll need the Eclipse plugin development environment. The easiest way to get it is to download a new instance of [[Eclipse for RCP and RAP Developers|http://www.eclipse.org/downloads/packages/eclipse-rcp-and-rap-developers/junosr1]]. Then,
+
+ # Install the [[ADT plugin|http://developer.android.com/sdk/installing/installing-adt.html ]].
+ # Clone this project's git repo.
+ # In Eclipse, Import Existing Projects storm-api and storm-impl from the storm-gen directory.
+ # Right click on the impl project and Run As Eclipse Application. This will spawn a new Eclipse instance.
+ # In the spawned instance, choose a new workspace and import all three projects: storm-api, storm-impl, and storm-test.
+ # You may dialog warnings about build problems from the Android Pre-Compiler Builder. Dismiss these.
+ # Right-click on the storm-test project and Run As Android JUnit Test. Tests should pass. You will have to launch the tests twice before they actually run do to the Pre-Compiler Builder error.
+
+= Troubleshooting =
+Whenever you clean the impl project, you'll see warnings from the Android Pre-Compiler Builder. I'm not yet sure what causes this, but these can safely be ignored.
+
+If the backupAndRestore test fails with "Error after row 0", delete the .apt_generated/com/turbomanage/storm/stormEnv file, clean the test project, and rebuild.
